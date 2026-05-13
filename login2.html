@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema ESF</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* BARRA LATERAL (LOGIN) */
+        .sidebar {
+            width: 350px;
+            background: linear-gradient(135deg, #38a3a5 0%, #57cc99 100%);
+            /* Simulando o padrão hexagonal com uma máscara/overlay simples */
+            background-image: url('https://www.transparenttextures.com/patterns/hexellence.png');
+            color: rgba(202, 202, 202, 0.507);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 10px 0 15px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        .logo-esf {
+            width: 80px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar h1 {
+            font-size: 24px;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .login-form {
+            width: 100%;
+        }
+
+        .input-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-container i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff0000;
+            font-size: 14px;
+        }
+
+        .input-container input {
+            width: 100%;
+            padding: 12px 12px 12px 35px;
+            border-radius: 8px;
+            border: none;
+            background-color: #f0fdfa; /* Tom bem clarinho */
+            outline: none;
+        }
+
+        .btn-entrar {
+            width: 70%;
+            display: block;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-entrar:hover {
+            background-color: #1d4ed8;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #333;
+        }
+
+        .divider span {
+            padding: 0 10px;
+            font-size: 14px;
+        }
+
+        .btn-google {
+            width: 100%;
+            padding: 10px;
+            background-color: white;
+            border: none;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            color: #555;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-google img {
+            width: 20px;
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #2d3748;
+        }
+
+        .footer-text a {
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* CONTEÚDO DIREITA */
+        .main-content {
+            flex: 1;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=2070') no-repeat center center;
+            background-size: cover;
+        }
+
+        .blur-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+        }
+
+        .top-banner {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 180px;
+            background-color: #fff;
+            /* Simulando as linhas coloridas com gradientes lineares repetidos ou bordas */
+            border-top: 15px solid #ffba08;
+            background-image: 
+                linear-gradient(90deg, #ffba08 25%, #d00000 25%, #d00000 50%, #3f37c9 50%, #3f37c9 75%, #4cc9f0 75%);
+            background-size: 100% 8px;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-box {
+            background: white;
+            padding: 15px 50px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .logo-box strong {
+            color: #4a5568;
+            font-size: 20px;
+        }
+
+        /* Pequena estrela decorativa no canto */
+        .star-decor {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: rgba(255, 0, 0, 0.6);
+            font-size: 24px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <span class="star-decor">✦</span>
+            
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" alt="Logo ESF" class="logo-esf">
+            <div style="font-weight: bold; margin-bottom: 20px; letter-spacing: 1px;">SISTEMA <br> ESF</div>
+
+            <h1>Bem-Vindo à Saúde da família</h1>
+
+            <div class="login-form">
+                <div class="input-container">
+                    <i>✉</i>
+                    <input type="text" placeholder="email/cpf">
+                </div>
+                <div class="input-container">
+                    <i>🔒</i>
+                    <input type="password" placeholder="senha">
+                </div>
+
+                <button class="btn-entrar">Entrar</button>
+
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+
+                <button class="btn-google">
+                    <img src="https://www.google.com/favicon.ico" alt="Google">
+                    Google
+                </button>
+            </div>
+
+            <p class="footer-text">não tem uma conta? <a href="#">[criar conta]</a></p>
+        </aside>
+
+        <main class="main-content">
+            <div class="blur-overlay"></div>
+            
+            <div class="top-banner">
+                <div class="logo-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4850/4850937.png" width="30" alt="Icon">
+                    <span><strong>Saúde</strong> da Família</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
